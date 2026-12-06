@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surprise you? Okay. Pick one.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2b2140;--cream:#fff6e8;--pink:#ff5d8f;--sun:#ffc531;--teal:#18b8a6;--plum:#6c3bd1}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:'Fredoka','Cairo',system-ui,sans-serif;color:var(--ink);background:var(--cream);
+    background-image:radial-gradient(circle at 12% 8%,#ffe0ec 0,transparent 38%),radial-gradient(circle at 92% 92%,#d9f6f1 0,transparent 40%);
+    min-height:100vh;padding:28px 16px 48px;display:flex;justify-content:center}
+  main{width:100%;max-width:560px}
+  h1{font-size:2rem;line-height:1.1;text-align:center;font-weight:700}
+  h1 span{color:var(--pink)}
+  .lead{text-align:center;margin:10px 0 24px;font-size:1.05rem;opacity:.8}
+  .screen{display:none;animation:pop .35s ease}
+  .screen.on{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  .card{display:block;width:100%;text-align:center;background:#fff;border:3px solid var(--ink);border-radius:22px;
+    padding:14px 14px 18px;margin-bottom:18px;box-shadow:6px 6px 0 var(--ink);cursor:pointer;font:inherit;color:inherit;
+    transition:transform .15s,box-shadow .15s}
+  .card:hover,.card:focus-visible{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:9px 9px 0 var(--ink);outline:none}
+  .card:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+  .card h2{font-size:1.45rem;margin-top:6px}
+  .card p{opacity:.75;margin-top:4px;font-size:.98rem}
+  .ar{font-family:'Cairo',sans-serif;font-weight:800;direction:rtl;unicode-bidi:isolate}
+  .art{height:210px;display:flex;align-items:center;justify-content:center;border-radius:14px;overflow:hidden}
+  .art svg{width:100%;height:100%}
+  .past{background:#ffe9c9;position:relative}
+  .polaroid{position:absolute;background:#fff;padding:8px 8px 22px;box-shadow:0 4px 10px #0003;width:128px}
+  .polaroid img{width:100%;display:block;height:140px;object-fit:cover;object-position:top;filter:sepia(.55) contrast(1.05)}
+  .polaroid.a{left:calc(50% - 138px);top:14px;transform:rotate(-7deg)}
+  .polaroid.b{left:calc(50% + 6px);top:22px;transform:rotate(6deg)}
+  .polaroid::before{content:"";position:absolute;top:-9px;left:50%;width:44px;height:16px;background:#ffd36b99;transform:translateX(-50%) rotate(-3deg)}
+  .tag{position:absolute;bottom:6px;left:0;right:0;font-weight:600;font-size:.8rem;opacity:.7}
+  .back{display:block;margin:6px auto 0;background:none;border:0;font:inherit;text-decoration:underline;opacity:.6;cursor:pointer;color:inherit}
+  .done{text-align:center;padding-top:20px}
+  .done .big{font-size:4rem}
+  .done h2{font-size:1.9rem;margin:8px 0}
+  .done p{font-size:1.1rem;opacity:.85;max-width:420px;margin:6px auto}
+  svg text{font-family:'Fredoka',system-ui,sans-serif}
+  .conf{position:fixed;top:-20px;font-size:1.6rem;animation:fall linear forwards;pointer-events:none;z-index:9}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<main>
+
+<!-- SCREEN 1: the big choice -->
+<section class="screen on" id="s-start">
+  <h1>You said <span>“surprise me.”</span><br>Okay. Your move.</h1>
+  <p class="lead">Two options. One dinner. Zero overthinking.</p>
+
+  <button class="card" onclick="pickMain('past')">
+    <div class="art past">
+      <div class="polaroid a"><img src="img/her_photo.jpg" alt="Her, back then"></div>
+      <div class="polaroid b"><img src="img/him_photo.jpg" alt="Me, back then"></div>
+      <div class="tag">circa “we had no idea”</div>
+    </div>
+    <h2>Blast from the Past</h2>
+    <p>Same old us, same old vibes, one decade of gossip to catch up on.</p>
+  </button>
+
+  <button class="card" onclick="pickMain('adventure')">
+    <div class="art" style="background:#d8f1ff">
+      <svg viewBox="0 0 300 220" aria-label="Us on a rollercoaster">
+        <defs><clipPath id="sky"><rect width="300" height="220"/></clipPath></defs>
+        <g clip-path="url(#sky)">
+          <circle cx="250" cy="38" r="22" fill="#ffc531" stroke="#2b2140" stroke-width="3"/>
+          <g fill="#fff" stroke="#2b2140" stroke-width="3"><ellipse cx="55" cy="40" rx="30" ry="13"/><ellipse cx="80" cy="34" rx="20" ry="11"/><ellipse cx="190" cy="64" rx="26" ry="11"/></g>
+          <!-- supports -->
+          <g stroke="#2b2140" stroke-width="4"><path d="M40 220V150M90 220V190M150 220V90M215 220V140M262 220V120"/></g>
+          <g stroke="#2b2140" stroke-width="2.5"><path d="M30 190l20-20M30 170l20 20M140 150l20-24M140 126l20 24M205 190l20-30M205 160l20 30"/></g>
+          <!-- track -->
+          <path d="M-5 150 C40 140 60 120 85 175 C105 215 125 140 150 90 C170 52 190 130 215 140 C240 150 255 100 305 110" fill="none" stroke="#ff5d8f" stroke-width="9" stroke-linecap="round"/>
+          <path d="M-5 150 C40 140 60 120 85 175 C105 215 125 140 150 90 C170 52 190 130 215 140 C240 150 255 100 305 110" fill="none" stroke="#2b2140" stroke-width="2" stroke-dasharray="3 7"/>
+          <!-- cart at the top of the hill -->
+          <g transform="translate(118 20) rotate(-6 36 60)">
+            <image href="img/her_cut.png" x="2" y="2" width="56" height="72"/>
+            <image href="img/him_cut.png" x="44" y="0" width="58" height="76"/>
+            <path d="M0 62h104l-8 26H10z" fill="#18b8a6" stroke="#2b2140" stroke-width="3.5" stroke-linejoin="round"/>
+            <circle cx="22" cy="92" r="7" fill="#fff" stroke="#2b2140" stroke-width="3"/><circle cx="80" cy="92" r="7" fill="#fff" stroke="#2b2140" stroke-width="3"/>
+          </g>
+          <g transform="translate(212 16) rotate(5)"><path d="M0 0h70a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H30l-14 14 2-14H0a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#fff" stroke="#2b2140" stroke-width="3"/>
+            <text x="35" y="26" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="17" fill="#ff5d8f">WHEEE!</text></g>
+        </g>
+      </svg>
+    </div>
+    <h2><span class="ar">إحنا ولاد النهاردة،</span> let's go on a new adventure</h2>
+    <p>Fresh place, fresh stories, hold on tight.</p>
+  </button>
+</section>
+
+<!-- SCREEN 2: cuisine (only after "adventure") -->
+<section class="screen" id="s-cuisine">
+  <h1>Ooh, <span>adventurous.</span><br>What are we eating?</h1>
+  <p class="lead">Pick a flavour. I'll handle the rest.</p>
+
+  <button class="card" onclick="pickCuisine('Italian')">
+    <div class="art" style="background:#d9efff">
+      <svg viewBox="0 0 300 220" aria-label="Us on the Leaning Tower of Pisa">
+        <circle cx="250" cy="36" r="20" fill="#ffc531" stroke="#2b2140" stroke-width="3"/>
+        <rect y="190" width="300" height="30" fill="#7ed957" stroke="#2b2140" stroke-width="3"/>
+        <g transform="rotate(9 150 195)">
+          <rect x="112" y="48" width="76" height="147" rx="6" fill="#fffaf0" stroke="#2b2140" stroke-width="3.5"/>
+          <g stroke="#2b2140" stroke-width="3"><path d="M112 80h76M112 112h76M112 144h76M112 172h76"/></g>
+          <g fill="#2b2140"><path d="M124 80v-14a6 6 0 0 1 12 0v14zM144 80v-14a6 6 0 0 1 12 0v14zM164 80v-14a6 6 0 0 1 12 0v14z"/>
+          <path d="M124 112v-14a6 6 0 0 1 12 0v14zM144 112v-14a6 6 0 0 1 12 0v14zM164 112v-14a6 6 0 0 1 12 0v14z"/>
+          <path d="M124 144v-14a6 6 0 0 1 12 0v14zM144 144v-14a6 6 0 0 1 12 0v14zM164 144v-14a6 6 0 0 1 12 0v14z"/></g>
+          <rect x="120" y="30" width="60" height="20" rx="4" fill="#fffaf0" stroke="#2b2140" stroke-width="3.5"/>
+          <path d="M126 30l24-18 24 18z" fill="#ff5d8f" stroke="#2b2140" stroke-width="3.5" stroke-linejoin="round"/>
+          <image href="img/her_cut.png" x="78" y="-2" width="52" height="68"/>
+          <image href="img/him_cut.png" x="170" y="-4" width="52" height="68"/>
+        </g>
+        <g transform="translate(14 60) rotate(-6)"><path d="M0 0h80a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H30l-14 14 2-14H0a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#fff" stroke="#2b2140" stroke-width="3"/>
+          <text x="40" y="26" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#18b8a6">Don't lean!</text></g>
+        <text x="258" y="188" font-size="26">🍝</text>
+      </svg>
+    </div>
+    <h2>Italian</h2><p>Pasta, pizza, and tower-holding duties.</p>
+  </button>
+
+  <button class="card" onclick="pickCuisine('Asian')">
+    <div class="art" style="background:#ffe3ec">
+      <svg viewBox="0 0 300 220" aria-label="Us at a pagoda in front of Mount Fuji">
+        <path d="M0 190L95 70l30 40 25-30 70 110z" fill="#7aa7e6" stroke="#2b2140" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M95 70l-22 30 14-6 8 10 10-8 10 10 4-14-12-10z" fill="#fff" stroke="#2b2140" stroke-width="3" stroke-linejoin="round" transform="translate(8 -4)"/>
+        <rect y="185" width="300" height="35" fill="#8ad06b" stroke="#2b2140" stroke-width="3"/>
+        <g stroke="#2b2140" stroke-width="3.5" stroke-linejoin="round">
+          <rect x="125" y="140" width="70" height="46" fill="#ffd9a0"/><rect x="135" y="98" width="50" height="40" fill="#ffd9a0"/><rect x="144" y="62" width="32" height="34" fill="#ffd9a0"/>
+          <path d="M105 142q55 -8 110 0l-12 -14H117z" fill="#ff5d8f"/><path d="M118 100q42 -8 84 0l-10 -12h-64z" fill="#ff5d8f"/><path d="M130 64q30 -8 60 0l-8 -12h-44z" fill="#ff5d8f"/>
+          <path d="M160 52V34" /><path d="M160 34l12 8-12 6z" fill="#ffc531"/>
+        </g>
+        <image href="img/her_cut.png" x="104" y="104" width="46" height="60"/>
+        <image href="img/him_cut.png" x="168" y="104" width="46" height="60"/>
+        <g stroke="#2b2140" stroke-width="3"><path d="M40 120v14M262 110v14"/><ellipse cx="40" cy="146" rx="14" ry="17" fill="#ff3d3d"/><ellipse cx="262" cy="136" rx="14" ry="17" fill="#ff3d3d"/></g>
+        <g fill="#ffb3cc" stroke="#2b2140" stroke-width="1.5"><circle cx="30" cy="40" r="6"/><circle cx="62" cy="62" r="5"/><circle cx="242" cy="42" r="6"/><circle cx="270" cy="70" r="5"/></g>
+        <g transform="translate(205 120) rotate(5)"><path d="M0 0h74a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H30l-14 14 2-14H0a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8z" fill="#fff" stroke="#2b2140" stroke-width="3" transform="translate(0 -70)"/>
+          <text x="37" y="-44" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#ff5d8f">Sushi time!</text></g>
+        <text x="40" y="215" font-size="24">🥢</text>
+      </svg>
+    </div>
+    <h2>Asian</h2><p>Sushi, noodles, dumplings, zero regrets.</p>
+  </button>
+
+  <button class="card" onclick="pickCuisine('International mix')">
+    <div class="art" style="background:#fff0b8">
+      <svg viewBox="0 0 300 220" aria-label="Us around a globe wearing sunglasses: Mr. Worldwide">
+        <g fill="#ff5d8f" stroke="#2b2140" stroke-width="1.5"><rect x="20" y="30" width="8" height="8" transform="rotate(20 24 34)"/><rect x="260" y="60" width="8" height="8" fill="#18b8a6"/><rect x="40" y="150" width="8" height="8" fill="#6c3bd1"/><rect x="250" y="150" width="8" height="8"/></g>
+        <circle cx="150" cy="98" r="72" fill="#4aa8ff" stroke="#2b2140" stroke-width="4"/>
+        <g fill="#7ed957" stroke="#2b2140" stroke-width="3" stroke-linejoin="round">
+          <path d="M104 64q14-16 34-8 6 14-8 22-14 4-12 16-14-8-14-30z"/><path d="M158 78q22-12 36 6 4 18-10 26-6 14-14 22-8-18-12-54z"/><path d="M118 124q12-4 18 8-2 12-12 10z"/></g>
+        <path d="M82 84h136v12q0 20-26 20t-30-12q-4-4-8-4t-8 4q-4 12-30 12t-34-20z" fill="#2b2140"/>
+        <path d="M92 90l16-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M80 18l10 8 8-12 8 12 10-8-8 16H88z" fill="none"/>
+        <image href="img/her_cut.png" x="30" y="108" width="54" height="70"/>
+        <image href="img/him_cut.png" x="216" y="108" width="54" height="70"/>
+        <path d="M70 190q80 22 160 0l-8 24q-72 16 -144 0z" fill="#ff5d8f" stroke="#2b2140" stroke-width="3.5" stroke-linejoin="round"/>
+        <text x="150" y="208" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#fff">MR. WORLDWIDE</text>
+        <text x="150" y="22" text-anchor="middle" font-size="18">🌍 🍕 🍣 🌮 🥙</text>
+      </svg>
+    </div>
+    <h2>International mix</h2><p>Mr. Worldwide mode: a bit of everything.</p>
+  </button>
+  <button class="back" onclick="go('s-start')">← back</button>
+</section>
+
+<!-- SCREEN 3: confirmation -->
+<section class="screen" id="s-done">
+  <div class="done">
+    <div class="big" id="d-emoji">🎉</div>
+    <h2 id="d-title">Locked in!</h2>
+    <p id="d-text"></p>
+    <p style="margin-top:18px;font-size:.9rem;opacity:.55">(I just got the notification. No take-backs.)</p>
+  </div>
+</section>
+
+</main>
+<script>
+  // ntfy.sh topic: install the ntfy app, subscribe to this exact topic name.
+  const NTFY_TOPIC = "shalaby-dinner-14ae093ff4ca";
+  const NTFY_URL = "https://ntfy.sh/" + NTFY_TOPIC;
+
+  function notify(msg){
+    try { fetch(NTFY_URL,{method:"POST",body:msg,mode:"no-cors"}); } catch(e){}
+  }
+  function go(id){
+    document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
+    document.getElementById(id).classList.add("on");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function confetti(list){
+    for(let i=0;i<26;i++){
+      const c=document.createElement("div"); c.className="conf"; c.textContent=list[i%list.length];
+      c.style.left=Math.random()*100+"vw"; c.style.animationDuration=(2.5+Math.random()*2.5)+"s"; c.style.animationDelay=(Math.random()*.8)+"s";
+      document.body.appendChild(c); setTimeout(()=>c.remove(),6500);
+    }
+  }
+  function finish(emoji,title,text,conf){
+    document.getElementById("d-emoji").textContent=emoji;
+    document.getElementById("d-title").textContent=title;
+    document.getElementById("d-text").textContent=text;
+    go("s-done"); confetti(conf);
+  }
+  function pickMain(which){
+    if(which==="past"){
+      notify("📼 She picked: BLAST FROM THE PAST. Old-school dinner it is!");
+      finish("📼","Blast from the Past!","Excellent taste. Prepare for questionable nostalgia and old stories we swore never to retell.",["📼","🎞️","✨","🎶"]);
+    } else {
+      notify("🎢 She picked: NEW ADVENTURE! Waiting on the cuisine...");
+      go("s-cuisine");
+    }
+  }
+  function pickCuisine(c){
+    notify("🍽️ Cuisine chosen: " + c.toUpperCase() + ". Time to book a table!");
+    const t={"Italian":["🍝","Pasta it is!","Italian night. Carbs, wine-adjacent vibes, and absolutely no leaning on towers."],
+             "Asian":["🍣","Asian feast!","Chopsticks ready. I'll pick a spot you'll love."],
+             "International mix":["🌍","Mr. Worldwide mode!","A bit of everything. Everybody wins. Dale."]}[c];
+    finish(t[0],t[1],t[2]+" Details are my job. Yours is to show up hungry.",[t[0],"🎢","✨","🍽️"]);
+  }
+</script>
+</body>
+</html>
